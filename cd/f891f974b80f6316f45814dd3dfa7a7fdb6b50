@@ -1,0 +1,33 @@
+README.md
+  s_854b805f82f1f0::t_358b4ddc0e7175 62-66
+src/app/api/apideck/[...path]/route.ts
+  s_44a5818ee2aa4c::t_28fde838584819 12,316-317
+src/lib/apideckServer.ts
+  s_44a5818ee2aa4c::t_6e97d0718af810 1-3,6-19,21-23,27-46,48-50,53,60-74,76-89,91-96,98-143,146-172,174-226
+src/lib/session.tsx
+  s_44a5818ee2aa4c::t_329789ed06b894 31-51,83-86,108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cdf891f974b80f6316f45814dd3dfa7a7fdb6b50",
+  "prompts": {},
+  "sessions": {
+    "s_44a5818ee2aa4c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c3e663a-3b7b-4d6f-9a2d-fef60d997b96",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "GJ <info@gertjandewilde.com>"
+    },
+    "s_854b805f82f1f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "678b0056-7b0b-4a81-9370-8b36145ee151",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "GJ <info@gertjandewilde.com>"
+    }
+  }
+}
