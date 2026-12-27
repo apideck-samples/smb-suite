@@ -28,6 +28,27 @@ type Ctx = {
 };
 
 const STORAGE_KEY = "apideck-smb-suite-session";
+// The /api/apideck route reads this cookie (SESSION_COOKIE in apideckServer.ts)
+// and sends the token to Apideck instead of the server API key.
+const SESSION_COOKIE = "apideck-demo-session";
+
+function writeSessionCookie(token: string | null) {
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  const value = token ? encodeURIComponent(token) : "";
+  document.cookie = `${SESSION_COOKIE}=${value}; Path=/; SameSite=Lax; Max-Age=${token ? 3600 : 0}${secure}`;
+}
+
+/** Runs before the first child effect, so the first API call has the session. */
+function initSessionCookie() {
+  if (typeof window === "undefined") return;
+  const p = new URLSearchParams(window.location.search);
+  const fromLink = p.get("token") ?? p.get("vault_token") ?? p.get("session_token");
+  if (fromLink) return writeSessionCookie(fromLink);
+  if (document.cookie.includes(`${SESSION_COOKIE}=`)) return;
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  if (stored) writeSessionCookie(stored);
+}
+
 const SessionContext = createContext<Ctx>({
   session: null,
   token: null,
@@ -59,7 +80,10 @@ function decodeJwt(token: string): SessionClaims | null {
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [token, setTokenState] = useState<string | null>(null);
+  const [token, setTokenState] = useState<string | null>(() => {
+    initSessionCookie();
+    return null;
+  });
   const [session, setSession] = useState<Session | null>(null);
 
   useEffect(() => {
@@ -81,6 +105,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (typeof window !== "undefined") {
       if (value) window.localStorage.setItem(STORAGE_KEY, value);
       else window.localStorage.removeItem(STORAGE_KEY);
+      writeSessionCookie(value);
     }
     setTokenState(value);
   }, []);

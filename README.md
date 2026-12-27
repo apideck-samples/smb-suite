@@ -56,12 +56,14 @@ Drop your Apideck credentials into `.env.local`:
 ```env
 APIDECK_API_KEY=apideck_test_...
 APIDECK_APP_ID=...
-APIDECK_DEFAULT_CONSUMER_ID=northwind-roofing   # optional
 ```
 
 Restart `pnpm dev`. The header chip flips to `Live Apideck` and the
-catch-all proxy at `/api/apideck/[...path]/route.ts` forwards every call
-to `https://unify.apideck.com`. The walkthrough then:
+catch-all proxy at `/api/apideck/[...path]/route.ts` calls
+`https://unify.apideck.com`. The API key is used only to create a Vault
+session, with a random consumer for each visitor. All other calls use the
+visitor's session token. Until there is a session, the demo shows mock data.
+The walkthrough then:
 
 1. Hits the real `POST /vault/sessions` (Apideck mints a real session JWT)
 2. Opens the real `@apideck/vault-js` widget — the user authorizes their
